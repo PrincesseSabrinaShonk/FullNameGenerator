@@ -22,11 +22,35 @@ public class FullNameApplication {
         System.out.print("Suffix: ");
         String suffix = scanner.nextLine().trim();
 
-        // Display the result
 
-        System.out.println("Full name: " + firstName + " " + middleName + " " + lastName + " " + suffix);
-        scanner.close();
+        // Build the full name
+        String fullName = firstName;
+
+        // Add middle name if provided
+        if (!middleName.isEmpty()) {
+            fullName = fullName + " " + middleName;
+        }
+
+        // Add last name
+        fullName = fullName + " " + lastName;
+
+        // Add suffix with comma if provided
+        if (!suffix.isEmpty()) {
+            fullName = fullName + ", " + suffix;
+        }
+
+        // Display the full name
+        System.out.println("\nFull name: " + fullName);
+
+
     }
 }
 
+// Display the result
+// first name, last name
+// first name, middle name, last name
+// for name, last name, suffix
+// first name, middle name, last name, suffix
+// boolean hasMiddleName = !middleName.isEmpty();
+// boolean hasMiddleName = (middleName.length() != 0);
 
